@@ -115,8 +115,10 @@ export default function Experience() {
             <GraduationCap className="h-5 w-5 text-accent-2" strokeWidth={1.6} />
             {education.map((item) => (
               <div key={item.title} className="mt-4 first:mt-4">
-                <p className="text-[13.5px] leading-snug text-text">{item.title}</p>
-                <p className="mt-0.5 font-mono text-[11px] leading-relaxed text-faint">
+                <p className="text-[14px] font-medium leading-snug text-text">
+                  {item.title}
+                </p>
+                <p className="mt-1 font-mono text-[11.5px] leading-relaxed text-muted">
                   {item.org} · {item.period}
                 </p>
               </div>
@@ -129,10 +131,10 @@ export default function Experience() {
             <Users className="h-5 w-5 text-accent-2" strokeWidth={1.6} />
             {leadership.map((item) => (
               <div key={item.org} className="mt-4 first:mt-4">
-                <p className="text-[13.5px] leading-snug text-text">
+                <p className="text-[14px] font-medium leading-snug text-text">
                   {item.title.split(" - ")[0]}
                 </p>
-                <p className="mt-0.5 font-mono text-[11px] text-faint">
+                <p className="mt-1 font-mono text-[11.5px] text-muted">
                   {item.org} · {item.period}
                 </p>
               </div>

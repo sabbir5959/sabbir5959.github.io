@@ -6,16 +6,16 @@
    severity only; they are never reused as decorative or series colours.
    ========================================================================== */
 :root {
-  --bg: #070a0e;
-  --bg-soft: #0a0e14;
-  --surface: #0e141c;
-  --surface-2: #131b25;
-  --surface-3: #18212d;
-  --border: #1b2531;
-  --border-strong: #28384a;
-  --text: #e6edf3;
-  --muted: #93a4b8;
-  --faint: #65778b;
+  --bg: #0b1119;
+  --bg-soft: #0f1721;
+  --surface: #15202c;
+  --surface-2: #1c2836;
+  --surface-3: #243343;
+  --border: #2a3a4c;
+  --border-strong: #3e5570;
+  --text: #f3f8fc;
+  --muted: #b9c9da;
+  --faint: #93a8bf;
 
   --accent: #2de08a;
   /* Secondary accent. Labels and metadata only -- never a severity colour. */
@@ -94,15 +94,15 @@ body {
 /* --- Background texture: engineering grid + soft aurora ------------------ */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 180, 210, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 180, 210, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 180, 210, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 180, 210, 0.085) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .bg-grid-fine {
   background-image:
-    linear-gradient(to right, rgba(148, 180, 210, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 180, 210, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 180, 210, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 180, 210, 0.06) 1px, transparent 1px);
   background-size: 14px 14px;
 }
 

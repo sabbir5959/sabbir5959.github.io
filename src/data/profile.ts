@@ -12,8 +12,18 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://sabbir5959.github.io";
 
+/**
+ * Where the contact form posts. Empty -> the form composes the message into
+ * the visitor's own mail client, which needs no service and no server.
+ * To collect submissions in an inbox instead, paste a Formspree / Web3Forms
+ * style endpoint here (or set NEXT_PUBLIC_CONTACT_ENDPOINT at build time).
+ */
+export const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "";
+
 export const GITHUB_URL = "https://github.com/sabbir5959";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/md-sabbir55hossain";
+/** Leave empty and the Facebook button is simply not rendered. */
+export const FACEBOOK_URL = "";
 
 export const profile = {
   name: "MD Sabbir Hossain",
@@ -30,6 +40,9 @@ export const profile = {
   photo: "/sabbir.webp",
   github: GITHUB_URL,
   linkedin: LINKEDIN_URL,
+  facebook: FACEBOOK_URL,
+  /** wa.me wants the number without "+" or spaces. */
+  whatsapp: "https://wa.me/8801798155814",
   summary:
     "I run security monitoring and detection engineering on a live Wazuh SIEM -- triaging alerts, writing custom rules and building the dashboards analysts actually use.",
   summaryLong:
@@ -176,17 +189,6 @@ export const projects: Project[] = [
       "An eBook platform for exploring, purchasing and managing digital books.",
     highlights: ["Catalogue, purchase and library management, designed in Figma."],
     stack: ["TypeScript", "React", "Node.js", "shadcn/ui", "Tailwind CSS", "Figma"],
-  },
-  {
-    title: "Personal Portfolio",
-    cover: "/covers/portfolio.svg",
-    category: "Web Development",
-    period: "May 2025",
-    status: "shipped",
-    statusLabel: "Completed",
-    summary: "An earlier personal site showcasing projects and development work.",
-    highlights: [],
-    stack: ["Next.js", "Tailwind CSS"],
   },
 ];
 

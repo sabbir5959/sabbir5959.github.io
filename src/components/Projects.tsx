@@ -67,8 +67,8 @@ function Chips({ stack }: { stack: string[] }) {
 }
 
 export default function Projects() {
-  // [0] the flagship, [1] the second security project, the rest is coursework.
-  const [flagship, second, ...coursework] = projects;
+  // [0] is the flagship; everything after it shares one row of equal cards.
+  const [flagship, ...rest] = projects;
 
   return (
     <Section
@@ -137,29 +137,6 @@ export default function Projects() {
         <ConsolePanel />
       </Reveal>
 
-      {/* --------------------------------------- second security project */}
-      <Reveal delay={0.06} className="mt-4">
-        <TabCard
-          label={second.category}
-          bodyClassName="grid gap-6 p-6 sm:p-7 lg:grid-cols-[0.72fr_1.28fr] lg:items-center"
-        >
-          <Cover project={second} />
-          <div>
-            <StatusBadge project={second} />
-            <h3 className="mt-3 font-display text-xl tracking-tight text-text">
-              {second.title}
-            </h3>
-            <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
-              {second.summary}
-            </p>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <Chips stack={second.stack} />
-              <p className="font-mono text-[11px] text-faint">{second.period}</p>
-            </div>
-          </div>
-        </TabCard>
-      </Reveal>
-
       {/* ------------------------------------------------- earlier builds */}
       <Reveal delay={0.1}>
         <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
@@ -168,7 +145,7 @@ export default function Projects() {
       </Reveal>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {coursework.map((project, i) => (
+        {rest.map((project, i) => (
           <Reveal key={project.title} delay={0.05 * i}>
             <TabCard
               label={`${project.category} · ${project.period}`}
@@ -176,10 +153,13 @@ export default function Projects() {
             >
               <Cover project={project} className="rounded-none border-0 border-b" />
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-display text-xl tracking-tight text-text">
+                <div className="flex">
+                  <StatusBadge project={project} />
+                </div>
+                <h3 className="mt-3 font-display text-xl tracking-tight text-text">
                   {project.title}
                 </h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-faint">
+                <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted">
                   {project.summary}
                 </p>
                 <div className="mt-auto pt-4">
