@@ -8,6 +8,10 @@
 /** Matches `basePath` in next.config.ts; empty for root deployments. */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+/** Canonical origin. Used for absolute URLs in <head> (Open Graph, canonical). */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sabbir5959.github.io";
+
 export const GITHUB_URL = "https://github.com/sabbir5959";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/md-sabbir55hossain";
 
