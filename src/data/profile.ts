@@ -1,0 +1,272 @@
+/**
+ * Single source of truth for every piece of content on the site.
+ * Edit this file to update the portfolio -- no component changes needed.
+ */
+
+// ---------------------------------------------------------------------------
+
+/** Matches `basePath` in next.config.ts; empty for root deployments. */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export const GITHUB_URL = "https://github.com/sabbir5959";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/md-sabbir55hossain";
+
+export const profile = {
+  name: "MD Sabbir Hossain",
+  shortName: "Sabbir",
+  role: "SOC Engineer",
+  tagline: "Security Operations - SIEM Engineering - Threat Detection",
+  location: "Shagufta, Mirpur DOHS, Dhaka, Bangladesh",
+  email: "sabbir.hossain.cse22@gmail.com",
+  phone: "+880 1798155814",
+  phoneHref: "+8801798155814",
+  availability: "SOC Engineer @ US Bangla Group",
+  // next/image applies basePath itself, a plain <a href> does not.
+  cv: `${BASE_PATH}/MD_Sabbir_Hossain_CV.pdf`,
+  photo: "/sabbir.webp",
+  github: GITHUB_URL,
+  linkedin: LINKEDIN_URL,
+  summary:
+    "I run security monitoring and detection engineering on a live Wazuh SIEM -- triaging alerts, writing custom rules and building the dashboards analysts actually use.",
+  summaryLong:
+    "I work inside a SIEM every day: tuning detection rules, investigating alerts and turning noisy logs into something a human can act on. Alongside that I build the tooling around it -- firewall log integration, agent and file integrity monitoring, and a custom SOC dashboard.",
+} as const;
+
+export const heroStats = [
+  { label: "Certified SOC Analyst", value: "CSA v2", note: "EC-Council, 2026" },
+  { label: "Primary SIEM", value: "Wazuh", note: "+ OpenSearch, Suricata" },
+  { label: "Core platform", value: "Linux", note: "Docker, Ansible" },
+  { label: "BSc in CSE", value: "MIST", note: "Graduated June 2026" },
+] as const;
+
+/** Typed one at a time in the hero console. Commands only -- no output. */
+export const terminalLines = [
+  "systemctl status wazuh-manager",
+  "tail -f /var/ossec/logs/alerts.json",
+  "grep -c 'level:12' alerts.log",
+  "./triage.sh --severity critical",
+  "ansible-playbook harden.yml",
+] as const;
+
+// ---------------------------------------------------------------------------
+// Skills
+// ---------------------------------------------------------------------------
+export type CoreTool = {
+  name: string;
+  role: string;
+  detail: string;
+  /** Brand mark drawn in components/BrandIcons.tsx. */
+  mark: "wazuh" | "grafana" | "ansible";
+};
+
+/** The three tools the day job actually runs on. */
+export const coreStack: CoreTool[] = [
+  {
+    name: "Wazuh",
+    role: "SIEM",
+    detail: "Custom detection rules, File Integrity Monitoring, agent and firewall log monitoring.",
+    mark: "wazuh",
+  },
+  {
+    name: "Grafana",
+    role: "Visualisation",
+    detail: "Security dashboards and live metrics on top of the alert pipeline.",
+    mark: "grafana",
+  },
+  {
+    name: "Ansible",
+    role: "Automation",
+    detail: "Fleet configuration, software rollout and endpoint hardening from one playbook set.",
+    mark: "ansible",
+  },
+];
+
+/** Everything else, kept to a single line instead of five card lists. */
+export const alsoWorkWith = [
+  "OpenSearch",
+  "Suricata",
+  "Linux",
+  "Docker",
+  "Python",
+  "Bash",
+  "SQL",
+  "TypeScript",
+  "Next.js",
+  "React",
+  "Node.js",
+  "Git",
+  "PostgreSQL",
+  "MySQL",
+];
+
+// ---------------------------------------------------------------------------
+// Projects
+// ---------------------------------------------------------------------------
+export type Project = {
+  title: string;
+  category: string;
+  period: string;
+  status: "active" | "local" | "shipped";
+  statusLabel: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  /** Cover art in public/covers -- swap for a real screenshot any time. */
+  cover: string;
+  repo?: string;
+  featured?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    title: "Custom SOC Dashboard",
+    cover: "/covers/soc-dashboard.svg",
+    category: "Cybersecurity",
+    period: "Oct 2026 - Present",
+    status: "local",
+    statusLabel: "Runs locally - Docker",
+    summary:
+      "One screen instead of five consoles: alerts and agent telemetry pulled straight from the Wazuh API and OpenSearch.",
+    highlights: [
+      "Centralised alert and agent monitoring across the fleet.",
+      "Dockerised and running on an internal host.",
+    ],
+    stack: ["Wazuh API", "OpenSearch", "Next.js", "React", "TypeScript", "Docker"],
+    featured: true,
+  },
+  {
+    title: "Ansible-Based Endpoint Management",
+    cover: "/covers/ansible.svg",
+    category: "Automation & Security",
+    period: "Oct - Dec 2026",
+    status: "shipped",
+    statusLabel: "Completed",
+    summary:
+      "Automated device administration and hardening across a fleet of Linux machines.",
+    highlights: [
+      "Software installs, port blocking and policy enforcement from one playbook set.",
+      "Custom web interface over the Ansible inventory.",
+    ],
+    stack: ["Ansible", "YAML", "Linux", "Custom Web UI"],
+  },
+  {
+    title: "VenueVista",
+    cover: "/covers/venuevista.svg",
+    category: "Mobile Application",
+    period: "Nov 2025",
+    status: "shipped",
+    statusLabel: "Completed",
+    summary:
+      "A football ground booking app bringing scattered venue listings onto one platform.",
+    highlights: ["Venue discovery, availability and booking in one flow."],
+    stack: ["Flutter", "Supabase"],
+  },
+  {
+    title: "PagePlay",
+    cover: "/covers/pageplay.svg",
+    category: "Web Platform",
+    period: "Jan 2025",
+    status: "shipped",
+    statusLabel: "Completed",
+    summary:
+      "An eBook platform for exploring, purchasing and managing digital books.",
+    highlights: ["Catalogue, purchase and library management, designed in Figma."],
+    stack: ["TypeScript", "React", "Node.js", "shadcn/ui", "Tailwind CSS", "Figma"],
+  },
+  {
+    title: "Personal Portfolio",
+    cover: "/covers/portfolio.svg",
+    category: "Web Development",
+    period: "May 2025",
+    status: "shipped",
+    statusLabel: "Completed",
+    summary: "An earlier personal site showcasing projects and development work.",
+    highlights: [],
+    stack: ["Next.js", "Tailwind CSS"],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Experience, education, leadership
+// ---------------------------------------------------------------------------
+export type TimelineItem = {
+  title: string;
+  org: string;
+  period: string;
+  place: string;
+  detail?: string;
+  current?: boolean;
+};
+
+export const experience: TimelineItem[] = [
+  {
+    title: "SOC Engineer",
+    org: "US Bangla Group",
+    period: "2026 - Present",
+    place: "Dhaka, Bangladesh",
+    detail:
+      "SIEM operations on Wazuh: security monitoring, alert investigation, custom detection rule development, firewall log integration, agent monitoring and File Integrity Monitoring.",
+    current: true,
+  },
+  {
+    title: "Trainee - Industrial Training",
+    org: "NEXT Ventures",
+    period: "May 2025",
+    place: "Dhaka, Bangladesh",
+    detail: "15-day industrial training programme.",
+  },
+];
+
+export const education: TimelineItem[] = [
+  {
+    title: "BSc in Computer Science and Engineering",
+    org: "Military Institute of Science and Technology (MIST)",
+    period: "Graduated June 2026",
+    place: "Dhaka, Bangladesh",
+    detail: "CGPA 3.06 / 4.00",
+  },
+  {
+    title: "Higher Secondary School Certificate",
+    org: "Mirpur Cantonment Public School and College",
+    period: "Dec 2021",
+    place: "Dhaka, Bangladesh",
+    detail: "GPA 5.00 / 5.00",
+  },
+];
+
+export const leadership: TimelineItem[] = [
+  {
+    title: "Vice President - Research & Development Committee",
+    org: "MIST Cyber Security Club",
+    period: "July 2025",
+    place: "Dhaka, Bangladesh",
+  },
+  {
+    title: "Executive Director - Event Management & Organizing",
+    org: "MIST Computer Club",
+    period: "July 2025",
+    place: "Dhaka, Bangladesh",
+  },
+];
+
+export const certifications = [
+  {
+    name: "Certified SOC Analyst (CSA) v2",
+    issuer: "EC-Council",
+    date: "30 November 2026",
+    renews: "01 December 2027",
+    credentialId: "ECC1923650847",
+    image: "/csa-certificate.webp",
+    pdf: `${BASE_PATH}/ECC-CSA-Certificate.pdf`,
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Navigation
+// ---------------------------------------------------------------------------
+export const navItems = [
+  { id: "experience", label: "Work" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Stack" },
+  { id: "contact", label: "Contact" },
+] as const;

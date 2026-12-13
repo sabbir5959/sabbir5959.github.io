@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="A football pitch with a booking pin">
+  <defs>
+    <pattern id="g3" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0v32" fill="none" stroke="#94b4d2" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#0b1016"/>
+  <rect width="640" height="360" fill="url(#g3)"/>
+
+  <!-- pitch -->
+  <g stroke="#2de08a" stroke-opacity=".5" stroke-width="1.6" fill="none">
+    <rect x="96" y="56" width="448" height="248" rx="6"/>
+    <line x1="320" y1="56" x2="320" y2="304"/>
+    <circle cx="320" cy="180" r="46"/>
+    <rect x="96" y="112" width="62" height="136"/>
+    <rect x="482" y="112" width="62" height="136"/>
+    <rect x="96" y="150" width="24" height="60"/>
+    <rect x="520" y="150" width="24" height="60"/>
+  </g>
+  <circle cx="320" cy="180" r="4" fill="#2de08a"/>
+
+  <!-- pin -->
+  <g transform="translate(404 92)">
+    <path d="M24 0a24 24 0 0 0-24 24c0 17 24 44 24 44s24-27 24-44A24 24 0 0 0 24 0z" fill="#0e141c" stroke="#2de08a" stroke-width="2"/>
+    <circle cx="24" cy="24" r="9" fill="#2de08a"/>
+  </g>
+</svg>

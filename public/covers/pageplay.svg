@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="A stack of books with a play marker">
+  <defs>
+    <pattern id="g4" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0v32" fill="none" stroke="#94b4d2" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#0b1016"/>
+  <rect width="640" height="360" fill="url(#g4)"/>
+
+  <!-- stacked books -->
+  <g stroke="#2de08a" stroke-opacity=".45" stroke-width="1.6" fill="#111923">
+    <rect x="178" y="238" width="252" height="34" rx="6"/>
+    <rect x="196" y="200" width="252" height="34" rx="6"/>
+    <rect x="168" y="162" width="252" height="34" rx="6"/>
+  </g>
+  <g fill="#2de08a" opacity=".55">
+    <rect x="194" y="251" width="56" height="7" rx="3.5"/>
+    <rect x="212" y="213" width="72" height="7" rx="3.5"/>
+    <rect x="184" y="175" width="48" height="7" rx="3.5"/>
+  </g>
+  <g fill="#2a3645">
+    <rect x="404" y="249" width="12" height="11" rx="3"/>
+    <rect x="422" y="211" width="12" height="11" rx="3"/>
+    <rect x="394" y="173" width="12" height="11" rx="3"/>
+  </g>
+
+  <!-- open book on top -->
+  <g fill="none" stroke="#2de08a" stroke-width="2" stroke-linejoin="round">
+    <path d="M232 138V74c28-12 56-12 84 0v64c-28-12-56-12-84 0z"/>
+    <path d="M400 138V74c-28-12-56-12-84 0v64c28-12 56-12 84 0z"/>
+  </g>
+
+  <!-- play marker -->
+  <circle cx="420" cy="96" r="24" fill="#0e141c" stroke="#2de08a" stroke-width="2"/>
+  <path d="M414 86l16 10-16 10z" fill="#2de08a"/>
+</svg>
