@@ -232,21 +232,38 @@ export const publications: Publication[] = [
 // Achievements -- CTFs, competitions, awards
 // ---------------------------------------------------------------------------
 export type Achievement = {
+  /** The event, written the way it is known. */
   title: string;
-  /** Tab label: "CTF", "Competition", "Award", "Hackathon" ... */
+  /** Tab label: "CTF", "Contest", "Course". */
   kind: string;
-  org: string;
-  date: string;
-  /** Placement, score or rank -- shown as a badge when present. */
+  /** Placement or score. Omitted for entries that are not a ranking. */
   result?: string;
-  detail?: string;
+  /** Organiser, only where it is not already in the title. */
+  org?: string;
+  date?: string;
 };
 
 /**
- * Nothing is invented here: add real entries and the section appears.
- * While this list is empty the Achievements section renders nothing.
+ * From the CV, strongest placement first rather than in CV order.
+ * Ordinals are spelled correctly here ("22nd", not "22th").
  */
-export const achievements: Achievement[] = [];
+export const achievements: Achievement[] = [
+  { title: "BUP-CTF", kind: "CTF", result: "9th place", org: "Bangladesh University of Professionals", date: "2025" },
+  { title: "NahamCon CTF", kind: "CTF", result: "250 / 3009 teams", org: "International", date: "2025" },
+  { title: "Independence Day Programming Contest", kind: "Contest", result: "14th place", date: "2023" },
+  { title: "UAP Cyber Siege", kind: "CTF", result: "18th place", org: "University of Asia Pacific", date: "2025" },
+  { title: "Phoenix Summit", kind: "CTF", result: "19th place", date: "2025" },
+  { title: "Al Khwarizmi CTF", kind: "CTF", result: "22nd place" },
+  { title: "LEETCON - HackMeIfYouCan", kind: "CTF", result: "85th place", org: "MIST", date: "2023" },
+  { title: "Hands-on Ethical Hacking and Security Analysis", kind: "Course" },
+];
+
+/** Entered, no placement recorded. Shown as a single line under the cards. */
+export const participations = [
+  "BUET Math Olympiad 2022",
+  "AUST Soccer Bot 2022",
+  "BCS ICT Fest 2025",
+];
 
 // ---------------------------------------------------------------------------
 // Experience, education, leadership
@@ -335,7 +352,7 @@ export const navItems: NavItem[] = [
     ? [{ id: "publications", label: "Research" }]
     : []),
   ...(achievements.length > 0
-    ? [{ id: "achievements", label: "Honors" }]
+    ? [{ id: "achievements", label: "Achievements" }]
     : []),
   { id: "contact", label: "Contact" },
 ];
