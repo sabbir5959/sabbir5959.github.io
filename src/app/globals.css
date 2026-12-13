@@ -18,6 +18,8 @@
   --faint: #65778b;
 
   --accent: #2de08a;
+  /* Secondary accent. Labels and metadata only -- never a severity colour. */
+  --accent-2: #22d3ee;
   --accent-deep: #0e7a4b;
   --accent-soft: rgba(45, 224, 138, 0.1);
   --on-accent: #03140b;
@@ -45,6 +47,7 @@
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
   --color-accent-deep: var(--accent-deep);
   --color-on-accent: var(--on-accent);
   --color-good: var(--good);
@@ -106,6 +109,26 @@ body {
 .mask-fade {
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+}
+
+/* --- Notched tab card ----------------------------------------------------
+   A folder-tab label sitting on top of a panel. The angled edge is a
+   clip-path, so it cannot carry a border of its own; the 1px outline comes
+   from an outer element painted in the border colour with the inner face
+   inset by a pixel.
+   ------------------------------------------------------------------------ */
+.notch {
+  clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 100%, 0 100%);
+  border-top-left-radius: 10px;
+}
+
+.tab-card {
+  position: relative;
+}
+
+/* square off the corner the tab sits against */
+.tab-card > .tab-body {
+  border-top-left-radius: 0;
 }
 
 /* --- Small reusable pieces ---------------------------------------------- */

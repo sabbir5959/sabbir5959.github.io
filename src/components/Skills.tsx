@@ -2,6 +2,7 @@ import { alsoWorkWith, coreStack } from "@/data/profile";
 import { Ansible, Grafana, Wazuh } from "./BrandIcons";
 import Section from "./Section";
 import Reveal from "./Reveal";
+import TabCard from "./TabCard";
 
 const MARKS = {
   wazuh: Wazuh,
@@ -23,26 +24,15 @@ export default function Skills() {
           const Mark = MARKS[tool.mark];
           return (
             <Reveal key={tool.name} delay={0.06 * i}>
-              <article className="card card-hover group relative h-full overflow-hidden border-line-strong p-6 sm:p-7">
-                {/* always-on accent edge -- the card reads as a panel, not a box */}
+              <TabCard label={tool.role} bodyClassName="overflow-hidden p-6 sm:p-7">
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-accent/50 via-accent/20 to-transparent transition-opacity group-hover:from-accent group-hover:via-accent/40"
-                />
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/[0.07] blur-2xl transition-opacity duration-300 group-hover:bg-accent/[0.13]"
+                  className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/[0.07] blur-2xl transition-colors duration-300 group-hover:bg-accent/[0.13]"
                 />
 
-                {/* brand mark, set in its own tile */}
-                <div className="relative flex items-start justify-between gap-3">
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl border border-line-strong bg-bg-soft shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors group-hover:border-accent/40">
-                    <Mark className="h-7 w-7 text-accent" />
-                  </span>
-                  <span className="rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-                    {tool.role}
-                  </span>
-                </div>
+                <span className="relative inline-flex h-14 w-14 items-center justify-center rounded-xl border border-line-strong bg-bg-soft shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors group-hover:border-accent/40">
+                  <Mark className="h-7 w-7 text-accent" />
+                </span>
 
                 <h3 className="relative mt-5 font-display text-[1.75rem] leading-none tracking-tight text-text">
                   {tool.name}
@@ -50,7 +40,7 @@ export default function Skills() {
                 <p className="relative mt-3 text-[14px] leading-relaxed text-muted">
                   {tool.detail}
                 </p>
-              </article>
+              </TabCard>
             </Reveal>
           );
         })}

@@ -5,6 +5,7 @@ import { profile, projects, type Project } from "@/data/profile";
 import ConsolePanel from "./ConsolePanel";
 import Section from "./Section";
 import Reveal from "./Reveal";
+import TabCard from "./TabCard";
 
 const STATUS = {
   local: { icon: Server, className: "border-accent/30 bg-accent/10 text-accent" },
@@ -79,7 +80,11 @@ export default function Projects() {
     >
       {/* ------------------------------------------------------- flagship */}
       <Reveal>
-        <article className="card relative overflow-hidden p-6 sm:p-8">
+        <TabCard
+          label={`Flagship · ${flagship.category}`}
+          tone="green"
+          bodyClassName="overflow-hidden p-6 sm:p-8"
+        >
           <div className="bg-grid-fine pointer-events-none absolute inset-0 opacity-40" />
           <span
             aria-hidden
@@ -89,10 +94,7 @@ export default function Projects() {
             <div>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                  <span className="blink">●</span> Flagship · {flagship.category}
-                </p>
-                <h3 className="mt-2.5 font-display text-2xl tracking-tight text-text sm:text-[1.75rem]">
+                <h3 className="font-display text-2xl tracking-tight text-text sm:text-[1.75rem]">
                   {flagship.title}
                 </h3>
               </div>
@@ -128,7 +130,7 @@ export default function Projects() {
 
             <Cover project={flagship} />
           </div>
-        </article>
+        </TabCard>
       </Reveal>
 
       <Reveal delay={0.06} className="mt-4">
@@ -137,16 +139,14 @@ export default function Projects() {
 
       {/* --------------------------------------- second security project */}
       <Reveal delay={0.06} className="mt-4">
-        <article className="card card-hover group grid gap-6 p-6 sm:p-7 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
+        <TabCard
+          label={second.category}
+          bodyClassName="grid gap-6 p-6 sm:p-7 lg:grid-cols-[0.72fr_1.28fr] lg:items-center"
+        >
           <Cover project={second} />
           <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
-                {second.category}
-              </p>
-              <StatusBadge project={second} />
-            </div>
-            <h3 className="mt-2.5 font-display text-xl tracking-tight text-text">
+            <StatusBadge project={second} />
+            <h3 className="mt-3 font-display text-xl tracking-tight text-text">
               {second.title}
             </h3>
             <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
@@ -157,7 +157,7 @@ export default function Projects() {
               <p className="font-mono text-[11px] text-faint">{second.period}</p>
             </div>
           </div>
-        </article>
+        </TabCard>
       </Reveal>
 
       {/* ------------------------------------------------- earlier builds */}
@@ -170,17 +170,15 @@ export default function Projects() {
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {coursework.map((project, i) => (
           <Reveal key={project.title} delay={0.05 * i}>
-            <article className="card card-hover group flex h-full flex-col overflow-hidden">
+            <TabCard
+              label={`${project.category} · ${project.period}`}
+              bodyClassName="flex flex-col overflow-hidden"
+            >
               <Cover project={project} className="rounded-none border-0 border-b" />
               <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-xl tracking-tight text-text">
-                    {project.title}
-                  </h3>
-                  <span className="shrink-0 font-mono text-[11px] text-faint">
-                    {project.period}
-                  </span>
-                </div>
+                <h3 className="font-display text-xl tracking-tight text-text">
+                  {project.title}
+                </h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-faint">
                   {project.summary}
                 </p>
@@ -188,7 +186,7 @@ export default function Projects() {
                   <Chips stack={project.stack} />
                 </div>
               </div>
-            </article>
+            </TabCard>
           </Reveal>
         ))}
       </div>

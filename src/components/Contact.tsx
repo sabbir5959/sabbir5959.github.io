@@ -1,6 +1,6 @@
 import { Download, Mail, MapPin, Phone } from "lucide-react";
 import { Github, Linkedin } from "./BrandIcons";
-import { profile } from "@/data/profile";
+import { achievements, profile } from "@/data/profile";
 import Section from "./Section";
 import Reveal from "./Reveal";
 
@@ -37,7 +37,8 @@ export default function Contact() {
   return (
     <Section
       id="contact"
-      index="04"
+      /* Honors sits at 05 once it has entries; without it Contact is 05. */
+      index={achievements.length > 0 ? "06" : "05"}
       title="Contact"
       kicker="Let's talk."
       note="Open to SOC, detection engineering and blue team roles."

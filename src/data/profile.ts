@@ -191,6 +191,62 @@ export const projects: Project[] = [
 ];
 
 // ---------------------------------------------------------------------------
+// Publications
+// ---------------------------------------------------------------------------
+export type Publication = {
+  title: string;
+  venue: string;
+  publisher: string;
+  date: string;
+  pages?: string;
+  doi: string;
+  /** Co-authors in publication order. The site bolds `profile.name`. */
+  authors: string[];
+};
+
+export const publications: Publication[] = [
+  {
+    title:
+      "Skin Lesion Analysis Using Hybrid Machine Learning Techniques for Early Detection of Skin Cancer",
+    venue:
+      "IEEE International Women in Engineering (WIE) Conference on Electrical and Computer Engineering (WIECON-ECE)",
+    publisher: "IEEE",
+    date: "December 2025",
+    pages: "1183-1188",
+    doi: "10.1109/WIECON-ECE69386.2025.11526337",
+    authors: [
+      "MD Shahriar Rajib",
+      "Md Diner Ahmed Nissan",
+      "Md Kawsar Arafat",
+      "Md Sabbir Hossain",
+      "Muntasir Hasan Porag",
+      "Leisa Armstrong",
+      "TM Shahriar Sazzad",
+    ],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Achievements -- CTFs, competitions, awards
+// ---------------------------------------------------------------------------
+export type Achievement = {
+  title: string;
+  /** Tab label: "CTF", "Competition", "Award", "Hackathon" ... */
+  kind: string;
+  org: string;
+  date: string;
+  /** Placement, score or rank -- shown as a badge when present. */
+  result?: string;
+  detail?: string;
+};
+
+/**
+ * Nothing is invented here: add real entries and the section appears.
+ * While this list is empty the Achievements section renders nothing.
+ */
+export const achievements: Achievement[] = [];
+
+// ---------------------------------------------------------------------------
 // Experience, education, leadership
 // ---------------------------------------------------------------------------
 export type TimelineItem = {
@@ -266,9 +322,18 @@ export const certifications = [
 // ---------------------------------------------------------------------------
 // Navigation
 // ---------------------------------------------------------------------------
-export const navItems = [
+export type NavItem = { id: string; label: string };
+
+/** Sections that render nothing (no data yet) are left out of the nav. */
+export const navItems: NavItem[] = [
   { id: "experience", label: "Work" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Stack" },
+  ...(publications.length > 0
+    ? [{ id: "publications", label: "Research" }]
+    : []),
+  ...(achievements.length > 0
+    ? [{ id: "achievements", label: "Honors" }]
+    : []),
   { id: "contact", label: "Contact" },
-] as const;
+];
