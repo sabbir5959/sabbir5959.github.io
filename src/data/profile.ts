@@ -224,17 +224,15 @@ export const experience: TimelineItem[] = [
 export const education: TimelineItem[] = [
   {
     title: "BSc in Computer Science and Engineering",
-    org: "Military Institute of Science and Technology (MIST)",
+    org: "MIST - Military Institute of Science and Technology",
     period: "Graduated June 2026",
     place: "Dhaka, Bangladesh",
-    detail: "CGPA 3.06 / 4.00",
   },
   {
     title: "Higher Secondary School Certificate",
     org: "Mirpur Cantonment Public School and College",
     period: "Dec 2021",
     place: "Dhaka, Bangladesh",
-    detail: "GPA 5.00 / 5.00",
   },
 ];
 

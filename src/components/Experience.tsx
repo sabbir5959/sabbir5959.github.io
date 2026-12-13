@@ -129,12 +129,8 @@ export default function Experience() {
             {education.map((item) => (
               <div key={item.title} className="mt-2.5">
                 <p className="text-[13.5px] leading-snug text-text">{item.title}</p>
-                <p className="mt-0.5 font-mono text-[11px] text-faint">
-                  {item.org.replace(
-                    "Military Institute of Science and Technology (MIST)",
-                    "MIST",
-                  )}{" "}
-                  · {item.detail}
+                <p className="mt-0.5 font-mono text-[11px] leading-relaxed text-faint">
+                  {item.org} · {item.period}
                 </p>
               </div>
             ))}
